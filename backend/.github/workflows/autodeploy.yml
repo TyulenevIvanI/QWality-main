@@ -1,0 +1,27 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  deploy:
+    if: github.event_name == 'push' || (github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install SSH Pass
+      run: sudo apt-get install -y sshpass
+
+    - name: Execute deploy
+      env:
+        VPS_USER: ${{ secrets.SSH_USER }}
+        VPS_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        VPS_HOST: ${{ secrets.SSH_HOST }}
+      run: |
+        sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no $VPS_USER@$VPS_HOST << 'EOF'
+        cd /opt/qwality
+        git pull
+        docker-compose down
+        docker rmi $(docker images | grep 'app' | awk '{print $3}') 2>/dev/null || true
+        docker-compose up --build -d
+        EOF
