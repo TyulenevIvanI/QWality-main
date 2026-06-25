@@ -1,1 +1,1 @@
-export const supportLink = "https://t.me/pizzzzzaboyyy";
+export const supportLink = "https://t.me/pozitivchikkk";

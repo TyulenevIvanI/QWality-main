@@ -5,7 +5,7 @@ import { onError } from "../helpers/toast";
 import i18n from "../i18n";
 
 const api = axios.create({
-  baseURL: "https://api.qwality.space",
+  baseURL: "/api",
   headers: {
     "Content-Type": "application/json",
   },
@@ -31,7 +31,7 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
   try {
     const res = await plainAxios.post(
-      "https://api.qwality.space/auth/refresh",
+      "/api",
       {},
       {
         headers: {
